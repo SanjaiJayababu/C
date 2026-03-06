@@ -1,0 +1,60 @@
+/* ============================================================
+   variables.css — Design tokens & CSS custom properties
+   ============================================================ */
+
+:root {
+  /* Background layers */
+  --bg:        #0a0a0f;
+  --surface:   #111118;
+  --surface2:  #1a1a24;
+  --surface3:  #222232;
+
+  /* Borders */
+  --border:    #2a2a3e;
+
+  /* Accent palette */
+  --accent:    #00ff88;
+  --accent2:   #ff6b35;
+  --accent3:   #7c3aed;
+
+  /* Text */
+  --text:      #e8e8f0;
+  --text2:     #8888aa;
+  --text3:     #555577;
+
+  /* Semantic colours */
+  --error:     #ff4444;
+  --warning:   #ffaa00;
+  --success:   #00ff88;
+  --info:      #00aaff;
+
+  /* Editor */
+  --editor-bg: #0d0d14;
+
+  /* Typography */
+  --font-ui:   'Syne', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --font-head: 'Space Mono', monospace;
+
+  /* Spacing scale */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Shadows */
+  --shadow-glow-accent: 0 8px 24px rgba(0, 255, 136, 0.25);
+  --shadow-glow-violet: 0 8px 24px rgba(124, 58, 237, 0.25);
+
+  /* Layout */
+  --sidebar-width:  280px;
+  --topbar-height:  56px;
+  --ai-panel-width: 340px;
+  --output-height:  220px;
+}

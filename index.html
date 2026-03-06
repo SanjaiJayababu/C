@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.FORGE — Master C Programming</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Fira+Code:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/lesson.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/output.css" />
+  <link rel="stylesheet" href="css/ai-panel.css" />
+  <link rel="stylesheet" href="css/welcome.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-text">C.<span>FORGE</span></div>
+      <div class="logo-sub">Master C Programming</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="nav-menu"></div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">
+        <span>Select a lesson to begin</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="hint-btn"  onclick="requestHint()"  style="display:none">💡 Hint</button>
+        <button class="btn btn-ghost" id="reset-btn" onclick="resetCode()"    style="display:none">↺ Reset</button>
+        <button class="btn btn-run"   id="run-btn"   onclick="runCode()"      style="display:none">▶ RUN</button>
+        <button class="toggle-ai-btn" id="toggle-ai" onclick="toggleAI()"    title="Toggle AI Tutor">🤖</button>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area" id="content-area">
+
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-icon">⚙️</div>
+        <h1 class="welcome-title">Learn C by Doing</h1>
+        <p class="welcome-sub">
+          No boring theory — write real C code, run it instantly, and get
+          AI-powered help when you're stuck. Build from Hello World to
+          advanced systems programming.
+        </p>
+        <div class="welcome-stats">
+          <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Lessons</div></div>
+          <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Exercises</div></div>
+          <div class="stat"><div class="stat-num">AI</div><div class="stat-label">Tutor</div></div>
+        </div>
+        <button class="welcome-cta" onclick="loadLesson(0)">START LEARNING →</button>
+      </div>
+
+      <!-- Lesson Panel -->
+      <div class="lesson-panel" id="lesson-panel" style="display:none"></div>
+
+      <!-- Editor Panel -->
+      <div class="editor-panel" id="editor-panel" style="display:none">
+        <div class="editor-tabs">
+          <div class="editor-tab active">
+            <span class="dot"></span>
+            main.c
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <div class="line-numbers" id="line-numbers"><span>1</span></div>
+          <textarea
+            class="code-editor"
+            id="code-editor"
+            spellcheck="false"
+            oninput="updateLineNumbers()"
+            onkeydown="handleEditorKeyDown(event)"
+            onscroll="syncScroll()"
+          ></textarea>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="output-panel">
+          <div class="output-header">
+            <span class="output-title">▸ OUTPUT</span>
+            <span class="output-status" id="output-status" style="display:none"></span>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button class="btn btn-ghost btn-xs" onclick="clearOutput()">Clear</button>
+            </div>
+          </div>
+          <div class="output-body" id="output-body">
+            <span class="output-info">// Click RUN or press Ctrl+Enter to execute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Panel -->
+      <div class="ai-panel" id="ai-panel" style="display:none">
+        <div class="ai-header">
+          <div class="ai-title">
+            <div class="ai-pulse"></div>
+            AI Tutor
+          </div>
+          <button class="toggle-ai-btn" onclick="toggleAI()" title="Collapse">✕</button>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn" onclick="quickAction('explain')">Explain Code</button>
+          <button class="qa-btn" onclick="quickAction('fix')">Fix Error</button>
+          <button class="qa-btn" onclick="quickAction('hint')">Give Hint</button>
+          <button class="qa-btn" onclick="quickAction('next')">What's Next?</button>
+          <button class="qa-btn" onclick="quickAction('optimize')">Optimize</button>
+        </div>
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-message assistant">
+            <div class="ai-message-label">AI Tutor</div>
+            Hello! I'm your C programming tutor. I can explain concepts, help debug errors, give hints, and guide you through the exercises. Ask me anything! 🚀
+          </div>
+        </div>
+        <div class="ai-input-wrap">
+          <textarea
+            class="ai-input"
+            id="ai-input"
+            placeholder="Ask a question..."
+            rows="1"
+            onkeydown="handleAIKeyDown(event)"
+          ></textarea>
+          <button class="ai-send" id="ai-send-btn" onclick="sendAIMessage()">↑</button>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/curriculum.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
